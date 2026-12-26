@@ -1,48 +1,25 @@
-"use client";
-
-import { useInView } from "motion/react";
-import React, { useRef } from "react";
-import { Button } from "../ui/button";
-import { SiGithub, SiInstagram, SiLinkedin, SiX } from "react-icons/si";
-import { config } from "@/data/config";
 import Link from "next/link";
+import { SiArtstation, SiBehance, SiGithub, SiLinkedin } from "react-icons/si";
+import { config } from "@/data/config";
+import { Button } from "../ui/button";
 
-const BUTTONS = [
-  {
-    name: "Github",
-    href: config.social.github,
-    icon: <SiGithub size={"24"} color={"#fff"} />,
-  },
-  {
-    name: "LinkedIn",
-    href: config.social.linkedin,
-    icon: <SiLinkedin size={"24"} color={"#fff"} />,
-  },
-  {
-    name: "Twitter",
-    href: config.social.twitter,
-    icon: <SiX size={"24"} color={"#fff"} />,
-  },
-  {
-    name: "Instagram",
-    href: config.social.instagram,
-    icon: <SiInstagram size={"24"} color={"#fff"} />,
-  },
+const buttons = [
+  { name: "GitHub", href: config.social.github, icon: SiGithub },
+  { name: "LinkedIn", href: config.social.linkedin, icon: SiLinkedin },
+  { name: "Behance", href: config.social.behance, icon: SiBehance },
+  { name: "ArtStation", href: config.social.artstation, icon: SiArtstation },
 ];
 
-const SocialMediaButtons = () => {
-  const ref = useRef<HTMLDivElement>(null);
-  const show = useInView(ref, { once: true });
+export default function SocialMediaButtons() {
   return (
-    <div ref={ref} className="z-10">
-      {show &&
-        BUTTONS.map((button) => (
-          <Link href={button.href} key={button.name} target="_blank">
-            <Button variant={"ghost"}>{button.icon}</Button>
-          </Link>
-        ))}
+    <div className="z-10 flex items-center">
+      {buttons.map(({ name, href, icon: Icon }) => (
+        <Link href={href} key={name} target="_blank" rel="noreferrer">
+          <Button variant="ghost" aria-label={name}>
+            <Icon size={22} />
+          </Button>
+        </Link>
+      ))}
     </div>
   );
-};
-
-export default SocialMediaButtons;
+}

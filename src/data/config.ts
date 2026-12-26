@@ -1,50 +1,36 @@
 const config = {
-  title: "Naresh Khatri | Full-Stack Developer",
+  title: "Akshatha Krishnapur | UI/UX Designer & Visual Artist",
   description: {
-    long: "Naresh Khatri, a full stack web developer. Projects include StoreKit, unottr, Coding Ducks, Gumbalup, PeakPosts and Kanbi.",
+    long: "Portfolio of Akshatha Krishnapur, showcasing product design, illustration, character art, and visual design.",
     short:
-      "Discover the portfolio of Naresh, a full-stack developer creating interactive web experiences and innovative projects.",
+      "UI/UX design and visual art by Akshatha Krishnapur.",
   },
   keywords: [
-    "Naresh",
+    "Akshatha Krishnapur",
     "portfolio",
-    "full-stack developer",
-    "creative technologist",
-    "web development",
-    "3D animations",
-    "interactive websites",
-    "StoreKit",
-    "unottr",
-    "Coding Ducks",
-    "Gumbalup",
-    "PeakPosts",
-    "Kanbi",
-    "web design",
-    "GSAP",
-    "React",
-    "Next.js",
-    "Framer Motion",
+    "UI/UX design",
+    "product design",
+    "visual design",
+    "illustration",
+    "character art",
+    "Rootly",
+    "Demon Blob Cursor Pack",
   ],
-  author: "Naresh Khatri",
-  // hero line; reused as Person.description + llms.txt summary
-  tagline: "A Full Stack Web Developer",
-  email: "naresh.khatri2345@gmail.com",
-  site: "https://nareshkhatri.dev",
-
-  // for github stars button
-  githubUsername: "naresh-khatri",
+  author: "Akshatha Krishnapur",
+  tagline: "UI/UX Designer & Visual Artist",
+  email: "",
+  site: "https://akshatha-portfolio-nine.vercel.app",
+  githubUsername: "akshathakr004",
   githubRepo: "3d-portfolio",
-
   get ogImg() {
-    return this.site + "/assets/seo/og-image.png";
+    return this.site + "/assets/portfolio/demon-blob-cursor-pack.png";
   },
-  portfoliosHere: "https://portfolios.here/naresh-khatri",
   social: {
-    twitter: "https://x.com/nothotchaddi",
-    linkedin: "https://www.linkedin.com/in/naresh-khatri/",
-    instagram: "https://www.instagram.com/hotchaddi",
-    facebook: "https://www.facebook.com/HotChaddi/",
-    github: "https://github.com/Naresh-Khatri",
+    github: "https://github.com/akshathakr004",
+    linkedin: "https://www.linkedin.com/in/akshatha-krishnapur-175133452/",
+    behance: "https://www.behance.net/akshathkrishna6",
+    artstation: "https://www.artstation.com/inkedxcandy1",
   },
 };
+
 export { config };

@@ -1,151 +1,135 @@
-"use client";
-import React, { useState } from "react";
-import {
-  ResponsiveDialog,
-  ResponsiveDialogContent,
-  ResponsiveDialogTrigger,
-} from "../ui/responsive-dialog";
-import { FloatingDock } from "../ui/floating-dock";
-import { ScrollArea } from "../ui/scroll-area";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { motion } from "motion/react";
-
-import projects, { Project } from "@/data/projects";
+import { config } from "@/data/config";
 import { SectionHeader } from "./section-header";
-
 import SectionWrapper from "../ui/section-wrapper";
-import ScrollingPreview from "../scrolling-preview";
 
-const ProjectsSection = () => {
+const featured = [
+  {
+    title: "Rootly",
+    category: "UI/UX case study",
+    summary: "An incident response product design exploration, documented in Figma.",
+    image: "/assets/portfolio/rootly-cover.svg",
+    alt: "Original Rootly case study cover artwork",
+    href: "/projects/rootly",
+    label: "Read case study",
+  },
+  {
+    title: "Demon Blob Cursor Pack",
+    category: "Pixel art · Motion",
+    summary: "A playful animated cursor concept and character pack.",
+    image: "/assets/portfolio/demon-blob-cursor-pack.png",
+    alt: "Demon Blob animated pixel cursor pack cover",
+    href: config.social.behance,
+    label: "View on Behance",
+  },
+  {
+    title: "The Glow of Reminiscence",
+    category: "Book cover design",
+    summary: "A cover design for a book by Dr. Anantha Kamath.",
+    image: "/assets/portfolio/book-cover-glow-of-reminiscence.jpg",
+    alt: "The Glow of Reminiscence book cover designed by Akshatha Krishnapur",
+    href: config.social.behance,
+    label: "View on Behance",
+  },
+  {
+    title: "Character illustration",
+    category: "Digital art",
+    summary: "Character studies, line work, and finished color pieces.",
+    image: "/assets/portfolio/art-0073.jpg",
+    alt: "Finished character illustration in teal and magenta",
+    href: config.social.artstation,
+    label: "View on ArtStation",
+  },
+];
+
+const artwork = [
+  { src: "art-0054.jpg", alt: "Masked character line art" },
+  { src: "art-0055.jpg", alt: "Finished character illustration" },
+  { src: "art-0058.jpg", alt: "Character line art study" },
+  { src: "art-0060.jpg", alt: "Character line art study" },
+  { src: "art-0061.jpg", alt: "Finished character illustration" },
+  { src: "art-0062.jpg", alt: "Horned character line art" },
+  { src: "art-0063.jpg", alt: "Finished purple character illustration" },
+  { src: "art-0064.jpg", alt: "Character line art study" },
+  { src: "art-0065.jpg", alt: "Finished cyan character illustration" },
+  { src: "art-0068.jpg", alt: "Masked character line art" },
+  { src: "art-0071.jpg", alt: "Character line art study" },
+  { src: "art-0073.jpg", alt: "Finished character illustration" },
+];
+
+export default function ProjectsSection() {
   return (
-    <SectionWrapper id="projects" className="max-w-7xl mx-auto md:min-h-[130vh] px-4">
-      <SectionHeader id="projects" title="Projects" />
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {projects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
-        ))}
-      </div>
-    </SectionWrapper>
-  );
-};
-
-const ProjectCard = ({ project }: { project: Project }) => {
-  const [isHovered, setIsHovered] = useState(false);
-
-  return (
-    <div className="flex items-center justify-center">
-      <ResponsiveDialog>
-        <ResponsiveDialogTrigger className="bg-transparent flex justify-center w-full">
-          <div
-            className="group relative w-full max-w-[400px] h-auto rounded-lg overflow-hidden ring-1 ring-white/5"
-            style={{ aspectRatio: "3/2" }}
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-            onFocus={() => setIsHovered(true)}
-            onBlur={() => setIsHovered(false)}
-          >
-            {/* `src` can be any aspect ratio (tall pages pan, normal ones fit);
-                the wallpaper is an optional /assets/backgrounds/<id>.jpg. */}
-            <ScrollingPreview
-              src={project.src}
-              alt={project.title}
-              bg={`/assets/backgrounds/${project.id}.jpg`}
-              isHovered={isHovered}
-            />
-            <div className="absolute w-full h-24 bottom-0 left-0 bg-gradient-to-t from-background via-background/80 to-transparent pointer-events-none z-10">
-              <div className="flex flex-col h-full items-start justify-end p-4">
-                <div className="text-lg text-left [text-shadow:0_1px_4px_rgba(0,0,0,0.6)]">
-                  {project.title}
-                </div>
-                <div className="text-xs bg-primary text-primary-foreground rounded-lg w-fit px-2">
-                  {project.category}
-                </div>
+    <>
+      <SectionWrapper id="projects" className="mx-auto max-w-7xl px-4 py-24">
+        <SectionHeader
+          id="projects"
+          title="Selected work"
+          desc="Product design, illustration, and visual experiments."
+        />
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {featured.map((project) => (
+            <Link
+              key={project.title}
+              href={project.href}
+              target={project.href.startsWith("http") ? "_blank" : undefined}
+              rel={project.href.startsWith("http") ? "noreferrer" : undefined}
+              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card/70 transition duration-300 hover:-translate-y-1 hover:border-primary/50"
+            >
+              <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+                <Image
+                  src={project.image}
+                  alt={project.alt}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
               </div>
-            </div>
-          </div>
-        </ResponsiveDialogTrigger>
-
-        <ResponsiveDialogContent className="md:max-w-4xl md:h-[85vh] md:!flex md:flex-col md:overflow-hidden md:p-0 md:gap-0">
-          {/* Sticky header */}
-          <div className="shrink-0 border-b border-border bg-background/80 backdrop-blur-sm px-8 py-5">
-            <div className="flex items-center justify-between gap-4">
-              <div className="flex items-center gap-4 min-w-0">
-                <h4 className="font-display text-xl md:text-2xl font-bold text-foreground tracking-tight truncate">
-                  {project.title}
-                </h4>
-                <span className="shrink-0 text-[11px] uppercase tracking-widest text-muted-foreground border border-border rounded-full px-3 py-0.5">
+              <div className="flex flex-1 flex-col p-5">
+                <p className="mb-2 text-xs uppercase tracking-[0.16em] text-muted-foreground">
                   {project.category}
+                </p>
+                <h3 className="font-display text-lg font-semibold">{project.title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-6 text-muted-foreground">
+                  {project.summary}
+                </p>
+                <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium">
+                  {project.label}
+                  <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
               </div>
-              <div className="shrink-0 flex items-center gap-4">
-                {project.github && project.github !== "#" && (
-                  <Link
-                    href={project.github}
-                    target="_blank"
-                    className="text-xs text-muted-foreground hover:text-foreground transition-colors underline underline-offset-2"
-                  >
-                    Source
-                  </Link>
-                )}
-                {project.live && project.live !== "#" && (
-                  <Link href={project.live} target="_blank">
-                    <button className="group flex items-center gap-2 bg-primary text-primary-foreground text-sm font-medium px-4 py-1.5 rounded-full hover:bg-primary/80 transition-colors">
-                      Visit
-                      <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                    </button>
-                  </Link>
-                )}
+            </Link>
+          ))}
+        </div>
+      </SectionWrapper>
+
+      <SectionWrapper id="artwork" className="mx-auto max-w-7xl px-4 py-24">
+        <SectionHeader
+          id="artwork"
+          title="Line art & finished pieces"
+          desc="A selection of the sketches and finished character work from my uploads."
+        />
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          {artwork.map((piece, index) => (
+            <figure key={piece.src} className="overflow-hidden rounded-xl border border-border/60 bg-card/70">
+              <div className="relative aspect-[4/5] bg-white">
+                <Image
+                  src={`/assets/portfolio/${piece.src}`}
+                  alt={piece.alt}
+                  fill
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                  className="object-contain"
+                  loading={index < 4 ? "eager" : "lazy"}
+                />
               </div>
-            </div>
-          </div>
-
-          {/* Scrollable content */}
-          <ScrollArea className="flex-1" type="always" data-lenis-prevent>
-            <div className="px-8 py-8">
-              {/* Tech stack */}
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.1 }}
-                className="flex flex-col md:flex-row gap-6 md:gap-10 mb-10"
-              >
-                {project.skills.frontend?.length > 0 && (
-                  <div className="flex flex-col items-center md:items-start gap-2">
-                    <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-medium">
-                      Frontend
-                    </span>
-                    <FloatingDock items={project.skills.frontend} />
-                  </div>
-                )}
-                {project.skills.backend?.length > 0 && (
-                  <div className="flex flex-col items-center md:items-start gap-2">
-                    <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-medium">
-                      Backend
-                    </span>
-                    <FloatingDock items={project.skills.backend} />
-                  </div>
-                )}
-              </motion.div>
-
-              {/* Divider */}
-              <div className="h-px bg-gradient-to-r from-transparent via-border to-transparent mb-10" />
-
-              {/* Project content */}
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-              >
-                {project.content}
-              </motion.div>
-            </div>
-          </ScrollArea>
-
-        </ResponsiveDialogContent>
-      </ResponsiveDialog>
-    </div>
+              <figcaption className="px-3 py-2 text-xs text-muted-foreground">
+                {piece.alt}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </SectionWrapper>
+    </>
   );
-};
-
-export default ProjectsSection;
+}

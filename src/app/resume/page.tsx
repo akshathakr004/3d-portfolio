@@ -1,9 +1,8 @@
 import ResumeView from "./resume-view";
 
 export const metadata = {
-  title: "Résumé | Naresh Khatri",
-  description:
-    "Résumé of Naresh Khatri — Senior Full-Stack Engineer. View online or download the PDF.",
+  title: "Profile | Akshatha Krishnapur",
+  description: "Professional profile and creative portfolio links for Akshatha Krishnapur.",
 };
 
 export default function ResumePage() {

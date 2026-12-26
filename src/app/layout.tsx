@@ -3,12 +3,9 @@ import { Space_Grotesk, Unbounded } from "next/font/google";
 import "./globals.css";
 import { config } from "@/data/config";
 
-import Script from "next/script";
 import SiteFrame from "@/components/site-frame";
 import GitHubStars from "@/components/header/github-stars";
 import { Providers } from "@/components/providers";
-import { GoogleAnalytics } from "@next/third-parties/google";
-import { UMAMI_SRC } from "@/lib/umami";
 
 /* Body/base font — Space Grotesk, bound to --font-sans (applied as `font-sans`
  * on <html>). Everything that isn't a heading inherits this. */
@@ -26,7 +23,7 @@ const unbounded = Unbounded({
 });
 
 export const metadata: Metadata = {
-  // pins every relative/OG url to the .dev origin so nothing canonicalises back to .site
+  // Keep canonical and Open Graph URLs on the live portfolio domain.
   metadataBase: new URL(config.site),
   alternates: { canonical: "./" },
   title: config.title,
@@ -69,8 +66,8 @@ const personJsonLd = {
   sameAs: [
     config.social.github,
     config.social.linkedin,
-    config.social.twitter,
-    config.social.instagram,
+    config.social.behance,
+    config.social.artstation,
   ],
 };
 
@@ -90,18 +87,10 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <link rel="me" href={config.portfoliosHere} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-        {process.env.UMAMI_SITE_ID && (
-          <Script
-            defer
-            src={UMAMI_SRC}
-            data-website-id={process.env.UMAMI_SITE_ID}
-          />
-        )}
       </head>
       <body>
         <Providers>
@@ -109,9 +98,6 @@ export default function RootLayout({
             {children}
           </SiteFrame>
         </Providers>
-        {process.env.NEXT_PUBLIC_GA_ID && (
-          <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
-        )}
       </body>
     </html>
   );

@@ -12,12 +12,12 @@ const links: Link[] = [
     thumbnail: '/assets/nav-link-previews/about.png'
   },
   {
-    title: 'Skills',
-    href: '/#skills',
-    thumbnail: '/assets/nav-link-previews/skills.png'
+    title: 'Profile',
+    href: '/resume',
+    thumbnail: '/assets/nav-link-previews/contact.png'
   },
   {
-    title: 'Projects',
+    title: 'Work',
     href: '/#projects',
     thumbnail: '/assets/nav-link-previews/projects.png'
   },
@@ -32,9 +32,9 @@ const links: Link[] = [
   //   thumbnail: '/assets/nav-link-previews/testimonials.png'
   // },
   {
-    title: 'Blogs',
-    href: '/blogs',
-    thumbnail: '/assets/nav-link-previews/blog.png',
+    title: 'Art',
+    href: '/#artwork',
+    thumbnail: '/assets/nav-link-previews/projects.png',
   },
   {
     title: 'Contact',

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Rootly product design case study cover</title>
+  <desc id="desc">A dark incident response workspace concept with a bright coral status marker and layered interface panels.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101b2e"/><stop offset="1" stop-color="#202b3c"/></linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff6d5a" stop-opacity=".36"/><stop offset="1" stop-color="#ff6d5a" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/><circle cx="1280" cy="180" r="420" fill="url(#glow)"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".1"><path d="M0 128h1600M0 870h1600M1270 0v1000"/><path d="M1180 0v1000M0 740h1600" stroke-dasharray="8 12"/></g>
+  <g transform="translate(115 145)">
+    <rect width="910" height="650" rx="30" fill="#101722" stroke="#ffffff" stroke-opacity=".14"/>
+    <rect x="30" y="28" width="850" height="56" rx="12" fill="#1b2634"/>
+    <circle cx="62" cy="56" r="7" fill="#ff765f"/><circle cx="87" cy="56" r="7" fill="#ffca6a"/><circle cx="112" cy="56" r="7" fill="#62d8ad"/>
+    <rect x="30" y="112" width="190" height="604" rx="16" fill="#171f2c"/><rect x="252" y="112" width="628" height="106" rx="16" fill="#202b3a"/>
+    <rect x="278" y="137" width="280" height="14" rx="7" fill="#e8edf5" fill-opacity=".82"/><rect x="278" y="164" width="430" height="10" rx="5" fill="#9aa8bb" fill-opacity=".52"/>
+    <rect x="252" y="242" width="390" height="220" rx="16" fill="#1b2532"/><rect x="660" y="242" width="220" height="220" rx="16" fill="#1b2532"/><rect x="252" y="486" width="628" height="190" rx="16" fill="#1b2532"/>
+    <g fill="#a7b2c2" fill-opacity=".65"><rect x="55" y="145" width="110" height="10" rx="5"/><rect x="55" y="183" width="130" height="10" rx="5"/><rect x="55" y="221" width="94" height="10" rx="5"/><rect x="55" y="259" width="120" height="10" rx="5"/><rect x="278" y="282" width="152" height="11" rx="5"/><rect x="278" y="314" width="290" height="9" rx="4"/><rect x="278" y="341" width="250" height="9" rx="4"/><rect x="278" y="368" width="310" height="9" rx="4"/><rect x="686" y="282" width="132" height="11" rx="5"/><rect x="686" y="314" width="154" height="9" rx="4"/><rect x="278" y="527" width="170" height="11" rx="5"/><rect x="278" y="563" width="540" height="8" rx="4"/><rect x="278" y="590" width="490" height="8" rx="4"/><rect x="278" y="617" width="520" height="8" rx="4"/></g>
+    <rect x="278" y="190" width="112" height="3" rx="2" fill="#ff765f"/><circle cx="790" cy="160" r="18" fill="#ff765f"/><path d="M790 151v11m0 7v1" stroke="#121722" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <text x="1120" y="445" fill="#f7f3ef" font-family="Arial,sans-serif" font-size="74" font-weight="700" letter-spacing="-2">ROOTLY</text>
+  <text x="1124" y="500" fill="#b8c1ce" font-family="Arial,sans-serif" font-size="24" letter-spacing="4">PRODUCT DESIGN STUDY</text>
+  <text x="1124" y="550" fill="#ff8a78" font-family="Arial,sans-serif" font-size="20" letter-spacing="2">INCIDENT RESPONSE · UI/UX</text>
+</svg>
